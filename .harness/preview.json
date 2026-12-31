@@ -1,0 +1,14 @@
+{
+  "kind": "web",
+  "env_files": [".dev.vars"],
+  "setup": [
+    "npm ci --no-audit --no-fund",
+    "touch .dev.vars && (grep -q '^AUTH_SECRET=.' .dev.vars || echo \"AUTH_SECRET=$(openssl rand -hex 32)\" >> .dev.vars)"
+  ],
+  "build": [
+    "npx opennextjs-cloudflare build",
+    "npx wrangler d1 migrations apply shadowing-app --local --persist-to .wrangler/state"
+  ],
+  "start": "h=${HARNESS_PREVIEW_URL#*://}; h=${h%%[:/]*}; exec npx wrangler dev --ip 127.0.0.1 --port $PORT --persist-to .wrangler/state --var \"PASSKEY_RP_ID:$h\" --var \"PASSKEY_ORIGINS:${HARNESS_PREVIEW_URL%/}\"",
+  "ready_timeout": 180
+}
