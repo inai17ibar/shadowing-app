@@ -1,0 +1,31 @@
+name: CI
+
+# master への push で本番にデプロイされる (Cloudflare 側)。
+# ここではデプロイせず、入る前に lint・型・テストが通るかだけを見る。
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      # RouteContext などのルートの型は next が生成する
+      - name: Type-check
+        run: npx next typegen && npx tsc --noEmit
+      - name: Tests
+        run: npm test

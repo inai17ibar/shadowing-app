@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 移行前の古いフロントエンド。ビルドにも配信にも使っていない
+    "_old/**",
   ]),
 ]);
 

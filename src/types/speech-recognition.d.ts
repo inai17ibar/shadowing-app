@@ -34,6 +34,8 @@ interface SpeechRecognition extends EventTarget {
   abort(): void;
 }
 
+// ブラウザのグローバル (window.SpeechRecognition) を宣言するので var のまま
+// eslint-disable-next-line no-var
 declare var SpeechRecognition: {
   new (): SpeechRecognition;
   prototype: SpeechRecognition;

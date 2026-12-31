@@ -170,6 +170,8 @@ function ReaderInner() {
     const urlParam = searchParams.get("url");
     const fromParam = searchParams.get("from");
     if (idParam) {
+      // 開いたときに URL の id のテキストを読み込む (読み込み中の表示のため、関数の先頭で setState する)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       loadSavedText(Number(idParam));
     } else if (fromParam === "library") {
       try {
@@ -210,6 +212,8 @@ function ReaderInner() {
   }, []);
 
   useEffect(() => {
+    // 「保存済み」に切り替えたときに一覧を取りに行く (読み込み中の表示のため、関数の先頭で setState する)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (inputMode === "saved") fetchSavedTexts();
   }, [inputMode, fetchSavedTexts]);
 
